@@ -76,7 +76,7 @@ public class HelloCommand {
 
 ```java
 @Override
-public void onPluginEnable() {
+public void onDreamEnable() {
     registerCommand(new HelloCommand());
 }
 ```
