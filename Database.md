@@ -1,4 +1,4 @@
-# 🗄️ Database API
+# 🗄️ Database
 
 Manage SQL database connections with automatic pooling, reconnection, and multi-database support.
 
