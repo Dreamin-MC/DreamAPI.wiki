@@ -514,7 +514,7 @@ public class CuboidCleanup {
 
 ## API Reference
 
-### CuboidService
+### CuboidService Methods
 
 | Method | Description |
 |--------|-------------|
