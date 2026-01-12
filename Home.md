@@ -29,7 +29,7 @@
 
 ### Data Management
 - **Config** — YAML configuration management (Coming soon)
-- **Database** — SQL database operations (Coming soon)
+- **[Database](Database)** — SQL database operations
 - **Services** — Dependency injection system (Coming soon)
 
 ### Advanced Features
