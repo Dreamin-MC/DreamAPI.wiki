@@ -19,19 +19,23 @@
 - **[Item Builders](Item-Builders)** — Build custom items with ItemBuilder, SkullBuilder, PotionBuilder
 - **[Item Registry](Item-Registry)** — Register items with unique IDs and event handlers
 
+### Crafting System
+- **[Recipe Builders](Recipe-Builders)** — Create shaped, shapeless, furnace, and smithing recipes
+- **[Recipe Registry](Recipe-Registry)** — Manage recipes with auto-registration and tags
+
 ### Commands & Events
 - **Command** — Simple command creation and handling (Coming soon)
-- **Event API** — Custom event system (Coming soon)
+- **Event** — Custom event system (Coming soon)
 
 ### Data Management
-- **Config API** — YAML configuration management (Coming soon)
-- **Database API** — SQL database operations (Coming soon)
-- **Services API** — Dependency injection system (Coming soon)
+- **Config** — YAML configuration management (Coming soon)
+- **Database** — SQL database operations (Coming soon)
+- **Services** — Dependency injection system (Coming soon)
 
 ### Advanced Features
-- **Animation API** — Smooth animations (Coming soon)
-- **Dialog API** — NPC conversations (Coming soon)
-- **Scheduler API** — Task scheduling (Coming soon)
+- **Animation** — Smooth animations (Coming soon)
+- **Dialog** — NPC conversations (Coming soon)
+- **Scheduler** — Task scheduling (Coming soon)
 
 ---
 
@@ -50,6 +54,7 @@
 2. **[Read Quick Start](Quick-Start)** to create your first plugin
 3. **[Explore the APIs](Basic-Concepts)** to learn core features
 4. **[Check Examples](Examples)** for real-world implementations
+
 ### Resources
 - **[FAQ](FAQ)** — Frequently Asked Questions
 - **[Troubleshooting](Troubleshooting)** — Common issues and solutions
