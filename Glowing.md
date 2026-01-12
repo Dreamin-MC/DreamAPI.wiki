@@ -455,7 +455,6 @@ public class TargetMarkPlugin extends DreamPlugin {
 ```java
 public class OreHighlighterPlugin extends DreamPlugin {
 
-  
   private GlowingService glowingService;
 
   private final Set<Material> ORES = Set.of(
