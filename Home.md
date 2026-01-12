@@ -1,41 +1,55 @@
 # 🏠 Welcome to DreamAPI Wiki
 
-**DreamAPI** is a comprehensive and modular API for Minecraft Paper 1.21.10+ plugins, providing production-ready components for rapid plugin development.
+**DreamAPI** is a comprehensive, modular API for Minecraft Paper 1.21.10+ plugins. It provides reusable components for GUI creation, command handling, configuration management, database operations, and much more.
 
 ---
 
-## 🚀 Quick Navigation
+## 🚀 Quick Links
 
-### Getting Started
-- **[Installation Guide](Installation)** — Add DreamAPI to your project
-- **[Quick Start](Quick-Start)** — Create your first plugin with DreamAPI
-- **[Project Structure](Project-Structure)** — Understand the architecture
-- **[Basic Concepts](Basic-Concepts)** — Core concepts and terminology
+- **[Installation](Installation)** — Add DreamAPI to your project
+- **[Quick Start](Quick-Start)** — Create your first plugin in 5 minutes
+- **[Basic Concepts](Basic-Concepts)** — Understand core principles
 
-### Modules
-- **[Animation](Animation)** — Frame-based animations and interpolation
-- **[Command](Command)** — Modern command framework
-- **[Config](Config)** — Configuration management
-- **[Database](Database)** — Database abstractions
-- **[Dialog](Dialog)** — NPC conversations and dialogs
-- **[Event](Event)** — Custom event system
-- **[Game](Game)** — Game mechanics and state management
-- **[Glowing](Glowing)** — Entity glowing effects
-- **[GUI](GUI)** — Inventory-based user interfaces
-- **[HTTP](HTTP)** — REST API communication
-- **[Inventory](Inventory)** — Advanced inventory management
-- **[Item](Item)** — Item builders and utilities
-- **[Logger](Logger)** — Enhanced logging system
-- **[Recipe](Recipe)** — Custom recipe creation
-- **[Services](Services)** — Dependency injection
-- **[Utilities](Utilities)** — Common utility classes
+---
 
-### Advanced Topics
-- **[Plugin Base](Plugin-Base)** — Extending DreamPlugin
-- **[Best Practices](Best-Practices)** — Performance and code quality tips
-- **[Integration Examples](Integration-Examples)** — Real-world examples
-- **[Migration Guide](Migration-Guide)** — Upgrading between versions
+## 📚 Core APIs
 
+### User Interface
+- **[GUI](GUI)** — Create interactive inventory GUIs
+- **[Item Builders](ItemBuilders)** — Build custom items with ItemBuilder, SkullBuilder, PotionBuilder
+- **[Item Registry](Item-Registry)** — Register items with unique IDs and event handlers
+
+### Commands & Events
+- **Command** — Simple command creation and handling (Coming soon)
+- **Event API** — Custom event system (Coming soon)
+
+### Data Management
+- **Config API** — YAML configuration management (Coming soon)
+- **Database API** — SQL database operations (Coming soon)
+- **Services API** — Dependency injection system (Coming soon)
+
+### Advanced Features
+- **Animation API** — Smooth animations (Coming soon)
+- **Dialog API** — NPC conversations (Coming soon)
+- **Scheduler API** — Task scheduling (Coming soon)
+
+---
+
+## 🎯 Popular Topics
+
+- **[Best Practices](Best-Practices)** — Tips for optimal plugin development
+- **[FAQ](FAQ)** — Frequently asked questions
+- **Troubleshooting** — Debug common issues (Coming soon)
+- **Examples** — Real-world plugin examples (Coming soon)
+
+---
+
+## 🔧 Getting Started
+
+1. **[Install DreamAPI](Installation)** in your project
+2. **[Read Quick Start](Quick-Start)** to create your first plugin
+3. **[Explore the APIs](Basic-Concepts)** to learn core features
+4. **[Check Examples](Examples)** for real-world implementations
 ### Resources
 - **[FAQ](FAQ)** — Frequently Asked Questions
 - **[Troubleshooting](Troubleshooting)** — Common issues and solutions
