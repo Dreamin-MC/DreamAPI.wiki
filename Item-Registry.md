@@ -864,6 +864,6 @@ for (Player player : players) {
 ## Next Steps
 
 - 🔧 **[Item Builders](Item-Builders)** — Create beautiful ItemStacks
-- 🖼️ **[GUI](GUI-API)** — Use custom items in GUIs
-- ⚙️ **[Config](Config-API)** — Load items from config
-- 🎯 **[Event](Event-API)** — Create custom item events
+- 🖼️ **[GUI](GUI)** — Use custom items in GUIs
+- ⚙️ **[Config](Config)** — Load items from config
+- 🎯 **[Event](Event)** — Create custom item events
