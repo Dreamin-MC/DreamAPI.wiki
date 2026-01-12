@@ -324,13 +324,14 @@ public void onBlockUnGlow(GlowingBlockUnSetEvent event) {
 ```java
 public class TreasureHuntPlugin extends DreamPlugin {
 
-  @Inject
   private GlowingService glowingService;
 
   private final Map<UUID, Set<Block>> treasures = new HashMap<>();
 
   @Override
   public void onDreamEnable() {
+    glowingService = getService(GlowingService.class);
+
     // Generate treasures
     generateTreasures();
   }
@@ -397,7 +398,6 @@ public class TreasureHuntPlugin extends DreamPlugin {
 ```java
 public class TargetMarkPlugin extends DreamPlugin {
 
-  @Inject
   private GlowingService glowingService;
 
   private final Map<UUID, Entity> targets = new HashMap<>();
@@ -455,7 +455,7 @@ public class TargetMarkPlugin extends DreamPlugin {
 ```java
 public class OreHighlighterPlugin extends DreamPlugin {
 
-  @Inject
+  
   private GlowingService glowingService;
 
   private final Set<Material> ORES = Set.of(
@@ -513,7 +513,6 @@ public class OreHighlighterPlugin extends DreamPlugin {
 ```java
 public class TeamGlowPlugin extends DreamPlugin {
 
-  @Inject
   private GlowingService glowingService;
 
   private final Map<String, Set<Player>> teams = new HashMap<>();
