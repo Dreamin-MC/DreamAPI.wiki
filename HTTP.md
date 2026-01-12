@@ -1,4 +1,4 @@
-# 🌐 HTTP API
+# 🌐 HTTP
 
 Make HTTP requests to external APIs with built-in JSON serialization, caching, and connection pooling.
 
