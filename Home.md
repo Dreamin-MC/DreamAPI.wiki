@@ -16,7 +16,7 @@
 
 ### User Interface
 - **[GUI](GUI)** — Create interactive inventory GUIs
-- **[Item Builders](ItemBuilders)** — Build custom items with ItemBuilder, SkullBuilder, PotionBuilder
+- **[Item Builders](Item-Builders)** — Build custom items with ItemBuilder, SkullBuilder, PotionBuilder
 - **[Item Registry](Item-Registry)** — Register items with unique IDs and event handlers
 
 ### Commands & Events
