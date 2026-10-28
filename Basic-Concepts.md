@@ -1,366 +1,151 @@
 # 🧠 Basic Concepts
 
-Understanding these core concepts will help you make the most of **DreamAPI**.
+Understanding these core concepts will help you build maintainable, high-performance plugins with **DreamAPI**.
 
 ---
 
-## Architecture Overview
+## 🏛️ Modern Architecture Overview
 
-DreamAPI follows a **modular architecture** with clear separation of concerns:
+DreamAPI follows a **decoupled, modular architecture** built around Java 25 and Paper 26.1.2+:
 
 ```
-┌─────────────────────────────────────┐
-│         Your Plugin                 │
-├─────────────────────────────────────┤
-│       plugin-base (DreamPlugin)     │
-├─────────────────────────────────────┤
-│         core (Implementations)      │
-├─────────────────────────────────────┤
-│       api (Interfaces & Builders)   │
-├─────────────────────────────────────┤
-│         Paper API 1.21.10+          │
-└─────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────┐
+│                        Your Custom Plugin                              │
+│             extends fr.dreamin.dreamapi.plugin.DreamPlugin             │
+├────────────────────────────────────────────────────────────────────────┤
+│                     dreamapi-core (Inversion of Control)               │
+│         @DreamAutoService • @Inject • Dependency Topological Sort      │
+├────────────────────────────────────────────────────────────────────────┤
+│                       20 Specialized Feature Modules                   │
+│   item • gui • recipe • cuboid • particle • hologram • glowing • nms   │
+│   world • navigate • lang • dialog • skin • database • http • command  │
+│                   animation • worldborder • hooks                      │
+├────────────────────────────────────────────────────────────────────────┤
+│                       Paper API 26.1.2+ (Java 25)                      │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Module System
+## 🔄 The `DreamPlugin` Lifecycle
 
-### API Module
-- Pure **interfaces** and **abstractions**
-- Contract definitions for all features
-- Used by library consumers
-
-### Core Module
-- **Implementations** of API contracts
-- Paper-specific code
-- Internal logic and managers
-- Not directly used by consumers
-
-### Plugin-Base Module
-- **DreamPlugin** base class
-- Lifecycle management
-- Service registration
-- Command/event registration
-
----
-
-## DreamPlugin Lifecycle
+Instead of Bukkit's standard `JavaPlugin`, extend `fr.dreamin.dreamapi.plugin.DreamPlugin` (located directly in `dreamapi-core`):
 
 ```java
+package com.example.myplugin;
+
+import fr.dreamin.dreamapi.plugin.DreamPlugin;
+
 public class MyPlugin extends DreamPlugin {
 
-    // 3. Main enable
+    @Override
+    public void onDreamLoad() {
+        // Called during onLoad() before services are initialized
+        getLogger().info("Plugin loading...");
+    }
+
     @Override
     public void onDreamEnable() {
-        // Register commands, events, etc.
+        // Called during onEnable() after IoC container registers services
+        getLogger().info("Plugin enabled!");
     }
 
-    // 5. Disable
     @Override
     public void onDreamDisable() {
-        // Cleanup resources
+        // Called during onDisable() before service teardown
+        getLogger().info("Plugin disabling...");
     }
 }
 ```
 
----
+### Lifecycle Execution Sequence
 
-## Service System
-
-Services are **singleton components** with dependency injection:
-
-### Creating a Service
-
-```java
-public interface PlayerDataService {
-  void savePlayer(Player player);
-}
-```
-
-```java
-@Inject
-@DreamAutoService(PlayerDataService.class)
-public class PlayerDataServiceImpl implements DreamService, PlayerDataService {
-
-  private final @NotNull DatabaseService database;
-
-  public PlayerDataServiceImpl(final @NotNull DatabaseService database) {
-    this.database = database;
-  }
-
-  @Override
-  public void savePlayer(Player player) {
-    // Service logic
-  }
-
-}
-```
-
-### Registering a Service
-
-The service is auto register with the annotation `@DreamAutoService`
-
-### Using a Service
-
-```java
-PlayerDataService dataService = getService(PlayerDataService.class);
-dataService.savePlayer(player);
-```
+1. **`onLoad()`**: `DreamPlugin` initializes the internal API provider (`ApiProviderImpl`).
+2. **`onDreamLoad()`**: Your plugin executes preliminary configuration or data path validation.
+3. **`onEnable()`**:
+   - `DreamPlugin` scans for services marked with `@DreamAutoService`.
+   - Checks Paper version restrictions via `@RequiresVersion`.
+   - Performs topological sorting on service dependencies.
+   - Instantiates services via constructor dependency injection (`@Inject`).
+   - Automatically registers event listeners if the service implements `org.bukkit.event.Listener`.
+   - Calls `DreamService.start()` on all loaded services.
+4. **`onDreamEnable()`**: Your plugin's main activation logic executes.
+5. **`onDisable()`**:
+   - `onDreamDisable()` executes first.
+   - Services are stopped in reverse dependency order (`DreamService.stop()`).
+   - Schedulers, connection pools, and event listeners are cleanly terminated.
 
 ---
 
-## Builder Pattern
+## ⚙️ Service Pattern & Inversion of Control
 
-DreamAPI uses **builders** extensively for clean, fluent APIs:
+DreamAPI avoids global static singletons wherever possible by offering a managed service container.
 
-### Item Builder Example
-
-```java
-ItemStack item =  Items.of(Material.DIAMOND_SWORD)
-    .setName(Component.text("Excalibur"), NamedTextColor.GREEN)
-    .setLore(
-      Component.empty(),
-      Component.text("The best sword", NamedTextColor.GOLD)
-    )
-    .addEnchant(Enchantment.SHARPNESS, 5)
-    .setUnbreakable(true)
-    .setEnchantGlint(true)
-    .build();
-```
-
-### GUI Builder Example
+### 1. Declaring a Service
 
 ```java
-Gui gui = Gui.builder()
-  .setStructure(
-    ". . . . . . . . .",
-    ". . A . B . C . .",
-    ". . . . . . . . ."
-  )
-  .addIngredient('A', new AbstractItem() {
-    @Override
-    public @NotNull ItemProvider getItemProvider(@NotNull Player player) {
-      return new ItemBuilder(Material.DIAMOND)
-        .setName(Component.text("Diamond", NamedTextColor.BLUE))
-        .setLore(
-          Component.empty(),
-          Component.text("Price: 100 coins", NamedTextColor.GRAY)
-        )
-        .toGuiItem();
+package com.example.myplugin.service;
+
+import fr.dreamin.dreamapi.api.services.DreamAutoService;
+import fr.dreamin.dreamapi.api.services.DreamService;
+import fr.dreamin.dreamapi.api.services.Inject;
+import fr.dreamin.dreamapi.api.database.SqlManager;
+
+@DreamAutoService(dependencies = {SqlManager.class})
+public class PlayerProfileService implements DreamService {
+
+    private final SqlManager sqlManager;
+
+    @Inject
+    public PlayerProfileService(final SqlManager sqlManager) {
+        this.sqlManager = sqlManager;
     }
 
     @Override
-    public void handleClick(@NotNull ClickType clickType, @NotNull Player player, @NotNull Click click) {
-      player.sendMessage(Component.text("You clicked on diamond"));
-    }
-  })
-  .addIngredient('B', new AbstractItem() {
-    @Override
-    public @NotNull ItemProvider getItemProvider(@NotNull Player player) {
-      return new ItemBuilder(Material.EMERALD)
-        .setName(Component.text("Emerald", NamedTextColor.GREEN))
-        .setLore(
-          Component.empty(),
-          Component.text("Price: 50 coins", NamedTextColor.GRAY)
-        )
-        .toGuiItem();
+    public void start() {
+        // Initialize caches
     }
 
     @Override
-    public void handleClick(@NotNull ClickType clickType, @NotNull Player player, @NotNull Click click) {
-      player.sendMessage(Component.text("You clicked on emerald"));
+    public void stop() {
+        // Flush caches
     }
-  })
-  .addIngredient('C', new AbstractItem() {
-    @Override
-    public @NotNull ItemProvider getItemProvider(@NotNull Player player) {
-      return new ItemBuilder(Material.GOLD_INGOT)
-        .setName(Component.text("Gold Ingot", NamedTextColor.GOLD))
-        .setLore(
-          Component.empty(),
-          Component.text("Price: 25 coins", NamedTextColor.GRAY)
-        )
-        .toGuiItem();
-    }
-
-    @Override
-    public void handleClick(@NotNull ClickType clickType, @NotNull Player player, @NotNull Click click) {
-      player.sendMessage(Component.text("You clicked on gold ingot"));
-    }
-  })
-  .build();
-```
-
----
-
-## Event System
-
-DreamAPI extends Bukkit's event system with custom events:
-
-### Listening to Events
-
-```java
-@EventHandler
-public void onCustomEvent(CuboidEnterEvent event) {
-  Player player = event.getPlayer();
-  player.sendMessage(Component.text("You enter to the cuboid", NamedTextColor.GREEN));
 }
 ```
 
-### Firing Custom Events
+### 2. Accessing Services
+
+From anywhere in your plugin code, retrieve loaded services using `DreamPlugin.getService()` or `DreamAPI.getService()`:
 
 ```java
-if (!new CuboidEnterEvent(player, cuboid).callEvent()) {
-    // Handle cancellation
-}
+final var profileService = DreamPlugin.getService(PlayerProfileService.class);
 ```
 
 ---
 
-## Configuration System
+## 🎨 Fluent Builders Pattern
 
-Type-safe configuration management:
+DreamAPI heavily utilizes fluent, type-safe builders to minimize Minecraft boilerplate:
 
-Model of the content in the json file.
-```java
-@Getter
-@NoArgsConstructor
-public final class Codex {
-  private API api;
-  private Location lobby;
-  private SkinRegistry skin;
-
-  public record API(@NotNull String URL, @NotNull String key) {}
-  public record SkinRegistry(@NotNull Skin slender, @NotNull Skin survivor, @NotNull Skin shop) {}
-}
-```
-
-### Loading Config
-
-If the configuration file is called `config.json`, you just need to do the following:
-
-```java
-Configurations.loadConfig(this.plugin, Codex.class);
-```
-
-Otherwise, you must give it tge file name.
-
-```java
-Configurations.loadConfig(this.plugin, "conf.json", Codex.class);
-```
-
-The function loadConfig return a new instance of Codex.class with all values in your json file.
-
-
-## Database Abstraction
-
-Unified interface for different databases:
-
-### Setup Connection :
-
-
-#### Mysql
-```java
-MysqlManager mysql = new MysqlManager(
-  label,
-  host,
-  port,
-  database,
-  username,
-  password
-)
-```
-
-#### Postgres
-
-```java
-PostgresManager postgres = new PostgresManager(
-  label,
-  host,
-  port,
-  database,
-  username,
-  password
-)
-```
-
-If you want it's possible to save the manager on the pool with :
-
-```java
-SqlPool.register(mysql | postgres)
-```
-
-If you want to get the sql manager juste get with a label.
-
-```java
-MysqlManager mysqlManager = (MysqlManager) SqlPool.get(label);
-```
-
-### Execute Queries
-
-```java
-// Sync query
-ResultSet rs = db.query("SELECT * FROM players WHERE uuid = ?", uuid);
-
-// Async query
-db.queryAsync("SELECT * FROM players", resultSet -> {
-    // Handle results on async thread
-}).thenRun(() -> {
-    // Callback on main thread
-});
-```
+- **Items:** `ItemBuilder.of(Material.DIAMOND_SWORD).name("Excalibur").lore("Legendary blade").build()`
+- **GUIs:** `FilterablePagedGuiBuilder` for pagination, item filtering, and title animation.
+- **Recipes:** `ShapedBuilder`, `ShapelessBuilder`, `FurnaceBuilder`, `SmithingBuilder`.
+- **Holograms:** `HologramBuilder` using modern Display Entities with text/item lines.
 
 ---
 
-## Command Framework
+## 🌐 Packet-Based Visuals
 
-Annotation-based command system:
+Unlike traditional plugins that manipulate server-side world data to create visual effects, DreamAPI's visual modules (`dreamapi-nms`, `dreamapi-glowing`, `dreamapi-worldborder`) operate on the **client packet level**:
 
-### Command Structure
-
-```java
-@DreamCmd
-public final class GUICmd {
-
-  @CommandDescription("Open a test GUI")
-  @CommandMethod("gui test")
-  private void test(CommandSender sender) {
-    if (!(sender instanceof Player player)) return;
-
-    new TestGUI().open(player);
-  }
-
-}
-
-```
+- **Fake Entities:** Spawn entities that only specific players can see.
+- **Glowing Outlines:** Outline blocks or entities in distinct colors per viewer.
+- **Virtual Borders:** Confine or guide individual players with virtual world borders without altering the server's global world border.
 
 ---
 
-## Best Practices
+## 🧭 Next Steps
 
-### ✅ Do's
-
-- Use builders for complex objects
-- Inject dependencies via services
-- Handle errors gracefully
-- Clean up resources in onDisable()
-- Use async for I/O operations
-- Cache frequently accessed data
-
-### ❌ Don'ts
-
-- Don't block the main thread
-- Don't create new instances repeatedly
-- Don't ignore exceptions
-- Don't hard-code values
-- Don't forget to unregister listeners
-- Don't perform I/O synchronously
-
----
-
-## Next Steps
-
-- 🎨 Explore specific [API Modules](Home#api-modules)
-- 💡 Read [Best Practices](Best-Practices)
-- 📚 Check [Integration Examples](Integration-Examples)
+- **[Quick Start](Quick-Start)** — Build a functional plugin in 5 minutes.
+- **[Architecture & Modules](Architecture-and-Modules)** — Deep dive into the 21 library modules.
+- **[Multi-Version Support](Multi-Version-Support)** — Support Paper 26.1.2 through 26.4+.

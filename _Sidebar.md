@@ -1,0 +1,41 @@
+# [DreamAPI Wiki](Home)
+
+### 🚀 Getting Started
+- [Home](Home)
+- [Quick Start](Quick-Start)
+- [Installation & JitPack](Installation-and-JitPack)
+- [Basic Concepts](Basic-Concepts)
+
+### 🏛️ Architecture & Platform
+- [Architecture & Modules](Architecture-and-Modules)
+- [Multi-Version Support](Multi-Version-Support)
+
+### 📦 Library Modules (21)
+- [Core](Core)
+- [NMS](Nms)
+- [Item](Item)
+- [GUI](Gui)
+- [Recipe](Recipe)
+- [Cuboid](Cuboid)
+- [Particle](Particle)
+- [Hologram](Hologram)
+- [Glowing](Glowing)
+- [WorldBorder](Worldborder)
+- [World](World)
+- [Navigate](Navigate)
+- [Lang](Lang)
+- [Dialog](Dialog)
+- [Skin](Skin)
+- [Database](Database)
+- [HTTP](Http)
+- [Command](Command)
+- [Animation](Animation)
+- [Hooks](Hooks)
+- [All (Umbrella)](All)
+
+### 🛠️ Specialized Deep Dives
+- [Item Builders](Item-Builders)
+- [Item Registry](Item-Registry)
+- [Recipe Builders](Recipe-Builders)
+- [Recipe Registry](Recipe-Registry)
+- [Cuboid Service](CuboidService)

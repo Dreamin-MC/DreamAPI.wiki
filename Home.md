@@ -1,84 +1,82 @@
-# 🏠 Welcome to DreamAPI Wiki
+# 🏠 Welcome to the DreamAPI Wiki
 
-**DreamAPI** is a comprehensive, modular API for Minecraft Paper 1.21.10+ plugins. It provides reusable components for GUI creation, command handling, configuration management, database operations, and much more.
-
----
-
-## 🚀 Quick Links
-
-- **[Installation](Installation)** — Add DreamAPI to your project
-- **[Quick Start](Quick-Start)** — Create your first plugin in 5 minutes
-- **[Basic Concepts](Basic-Concepts)** — Understand core principles
+**DreamAPI** is a high-performance, modular Minecraft Paper 26.1.2+ development framework built for Java 25. It provides a modern, decoupled architecture of 21 specialized library modules, an inversion-of-control service container (`@DreamAutoService`, `@Inject`), packet-driven visual and NMS systems, fluent builders, and seamless runtime management.
 
 ---
 
-## 📚 Core APIs
+## ⚡ Quick Navigation
 
-### User Interface
-- **[GUI](GUI)** — Create interactive inventory GUIs
-- **[Item Builders](Item-Builders)** — Build custom items with ItemBuilder, SkullBuilder, PotionBuilder
-- **[Item Registry](Item-Registry)** — Register items with unique IDs and event handlers
-
-### Crafting System
-- **[Recipe Builders](Recipe-Builders)** — Create shaped, shapeless, furnace, and smithing recipes
-- **[Recipe Registry](Recipe-Registry)** — Manage recipes with auto-registration and tags
-
-### Commands & Events
-- **Command** — Simple command creation and handling (Coming soon)
-- **Event** — Custom event system (Coming soon)
-
-### Data Management
-- **Config** — YAML configuration management (Coming soon)
-- **[Database](Database)** — SQL database operations
-- **Services** — Dependency injection system (Coming soon)
-
-### Advanced Features
-- **Animation** — Smooth animations (Coming soon)
-- **Dialog** — NPC conversations (Coming soon)
-- **Scheduler** — Task scheduling (Coming soon)
+| Resource | Purpose | Target Audience |
+| :--- | :--- | :--- |
+| **[Installation & JitPack](Installation-and-JitPack)** | Gradle Kotlin/Groovy & Maven setup | All Developers |
+| **[Quick Start Guide](Quick-Start)** | Create your first DreamAPI plugin in 5 minutes | New Developers |
+| **[Architecture & Modules](Architecture-and-Modules)** | IoC container, lifecycle, module structure | Plugin Architects |
+| **[Multi-Version Support](Multi-Version-Support)** | Paper 26.1.2, 26.2, 26.3, 26.4+ runtime compatibility | Advanced Developers |
+| **[Basic Concepts](Basic-Concepts)** | Core abstractions and service patterns | All Developers |
 
 ---
 
-## 🎯 Popular Topics
+## 📦 Modular Ecosystem (21 Library Modules)
 
-- **[Best Practices](Best-Practices)** — Tips for optimal plugin development
-- **[FAQ](FAQ)** — Frequently asked questions
-- **Troubleshooting** — Debug common issues (Coming soon)
-- **Examples** — Real-world plugin examples (Coming soon)
+DreamAPI is organized into 21 independent, published library modules plus one published umbrella module (`all`), allowing you to depend only on what your plugin needs:
 
----
+### 🏛️ Core & Foundation
+- **[Core](Core)** — Central engine: `DreamPlugin` foundation, IoC DI container (`@DreamAutoService`, `@Inject`), service lifecycle, scheduling, expiring maps, math, and version utilities.
+- **[All](All)** — Published umbrella module providing all 21 library modules in a single dependency.
 
-## 🔧 Getting Started
+### 🎮 Gameplay, Items & Inventory
+- **[Item](Item)** — Fluent `ItemBuilder`, `@DreamItem` registration, custom item actions, and administration commands.
+  - Deep Dives: **[Item Builders](Item-Builders)** • **[Item Registry](Item-Registry)**
+- **[GUI](Gui)** — Advanced interactive inventory GUI framework powered by InvUI, with pagination, filtering, and navigation history.
+- **[Recipe](Recipe)** — Custom recipe registry (shaped, shapeless, furnace, smithing) with condition gates and UI viewers.
+  - Deep Dives: **[Recipe Builders](Recipe-Builders)** • **[Recipe Registry](Recipe-Registry)**
+- **[Cuboid](Cuboid)** — 3D volume calculations, block iteration, region paste, and player enter/leave detection.
+  - Deep Dive: **[Cuboid Service](CuboidService)**
 
-1. **[Install DreamAPI](Installation)** in your project
-2. **[Read Quick Start](Quick-Start)** to create your first plugin
-3. **[Explore the APIs](Basic-Concepts)** to learn core features
-4. **[Check Examples](Examples)** for real-world implementations
+### 👁️ Visuals, Effects & Display Entities
+- **[NMS](Nms)** — Packet-level client-side fake entities, fake blocks, and tab list customization.
+- **[Glowing](Glowing)** — Packet-based client-side entity and block outlines with animated pulse/rainbow effects.
+- **[Hologram](Hologram)** — Modern Display Entity holograms (Text & Item Displays) with Billboard orientation and color cycles.
+- **[Particle](Particle)** — Advanced particle effects, shape rendering, morph transitions, and mathematical interpolations.
+- **[Animation](Animation)** — Keyframed cutscenes, camera sequencers, title/sound cues, and cinematic sequences.
+- **[WorldBorder](Worldborder)** — Per-player virtual world border packet simulation and animated transitions.
 
-### Resources
-- **[FAQ](FAQ)** — Frequently Asked Questions
-- **[Troubleshooting](Troubleshooting)** — Common issues and solutions
-- **[Contributing](Contributing)** — How to contribute
-- **[Changelog](Changelog)** — Version history
+### 🌐 World, Entities & Navigation
+- **[World](World)** — Dynamic world management (temporary worlds, cloning, void/flat generation) and minigame state machines.
+- **[Navigate](Navigate)** — Custom A* pathfinding and waypoint navigation engine for entities and players.
+- **[Skin](Skin)** — Asynchronous player and NPC skin fetching from Mojang/Mineskin and GameProfile application.
 
----
-
-## 📦 Current Version
-
-**Version:** `0.0.6`  
-**Compatibility:** Paper 1.21.10+, Java 21+  
-**Status:** 🧪 Active Development
-
-> ⚠️ **Note**: DreamAPI is under active development. Breaking changes may occur until v1.0.0.
-
----
-
-## 🆘 Need Help?
-
-- 📖 Browse the wiki pages above
-- 🐛 [Report an issue](https://github.com/Dreamin-MC/DreamAPI/issues)
-- 💬 [Join our Discord](https://discord.gg/dreamin)
+### 🛠️ Infrastructure, Utilities & Integrations
+- **[Command](Command)** — Annotation-driven Bukkit command system powered by Cloud Paper (`@DreamCmd`).
+- **[Database](Database)** — High-performance HikariCP connection pools for MySQL and PostgreSQL with async queries.
+- **[HTTP](Http)** — Modern asynchronous HTTP/2 client built on Apache HttpClient 5 with Jackson serialization.
+- **[Lang](Lang)** — Adventure Component localization, dynamic placeholder substitution, and multi-language JSON bundles.
+- **[Dialog](Dialog)** — Interactive branching dialogue trees and conversation flows with NPCs and players.
+- **[Hooks](Hooks)** — First-class integrations with LuckPerms, Citizens 2, ModelEngine, BKCommonLib, and Flow-NBT.
 
 ---
 
-**Made with ❤️ by the Dreamin Studio**
+## 🚀 Key Framework Features
+
+1. **Java 25 & Modern Paper Baseline**: Leverages modern Java language features (`final var`, records, virtual threads, pattern matching) and Paper 26.1.2+ server APIs.
+2. **True Inversion of Control**: Automatically discovers and dependency-sorts services annotated with `@DreamAutoService` using topological sorting, resolving constructor `@Inject` dependencies without reflection bottlenecks.
+3. **Multi-Version Compatibility**: Run safely across Paper 26.1.2, 26.2, 26.3, and 26.4+ using runtime version gating (`@RequiresVersion`, `VersionUtils`).
+4. **Packet-Level Client Side Effects**: Render fake blocks, custom glowing colors, virtual borders, and fake entities per viewer without touching server world state.
+5. **Zero Boilerplate Bootstrap**: Inheriting `DreamPlugin` handles service scanning, Cloud command registration, event listening, and clean lifecycle shutdown automatically.
+
+---
+
+## 📋 Target Environment
+
+- **Server Platform:** Paper 26.1.2+ (including 26.2, 26.3, 26.4+)
+- **Java Runtime:** Java 25 (OpenJDK 25 / Temurin 25)
+- **Artifact Repository:** [JitPack](https://jitpack.io/#Dreamin-MC/DreamAPI)
+- **Current Version:** `0.6.0`
+
+---
+
+## 🤝 Community & Support
+
+- **Source Code:** [GitHub Repository](https://github.com/Dreamin-MC/DreamAPI)
+- **Bug Tracker:** [GitHub Issues](https://github.com/Dreamin-MC/DreamAPI/issues)
+- **Community Chat:** [Discord](https://discord.dreamin.fr)

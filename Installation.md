@@ -1,6 +1,6 @@
 # 📥 Installation Guide
 
-This guide will help you add **DreamAPI** to your Minecraft plugin project.
+This guide helps you add **DreamAPI** to your Minecraft plugin project. For the comprehensive JitPack guide across all 21 modular artifacts, see **[Installation & JitPack](Installation-and-JitPack)**.
 
 ---
 
@@ -8,17 +8,13 @@ This guide will help you add **DreamAPI** to your Minecraft plugin project.
 
 Before installing DreamAPI, ensure you have:
 
-- ☕ **Java 21** or higher
-- 🎮 **Paper 1.21.10** or higher
-- 🔨 **Maven** or **Gradle** build tool
+- ☕ **Java 25** (OpenJDK 25 or Temurin 25)
+- 🎮 **Paper 26.1.2+** (compatible with 26.2, 26.3, 26.4+)
+- 🔨 **Gradle 9+** or **Maven 3.9+**
 
 ---
 
-## Maven Installation
-
-### 1. Add JitPack Repository
-
-Add the JitPack repository to your `pom.xml`:
+## Quick Maven Installation
 
 ```xml
 <repositories>
@@ -27,139 +23,94 @@ Add the JitPack repository to your `pom.xml`:
         <url>https://jitpack.io</url>
     </repository>
 </repositories>
-```
 
-### 2. Add DreamAPI Dependency
+<dependencies>
+    <!-- Paper API -->
+    <dependency>
+        <groupId>io.papermc.paper</groupId>
+        <artifactId>paper-api</artifactId>
+        <version>26.1.2.build.+</version>
+        <scope>provided</scope>
+    </dependency>
 
-Add the dependency to your `pom.xml`:
-
-```xml
-<dependency>
-    <groupId>com.github.Dreamin-MC</groupId>
-    <artifactId>DreamAPI</artifactId>
-    <version>0.0.6:all</version>
-    <scope>provided</scope>
-</dependency>
-```
-
-### 3. Configure Java Version
-
-Ensure Java 21 is configured:
-
-```xml
-<properties>
-    <maven.compiler.source>21</maven.compiler.source>
-    <maven.compiler.target>21</maven.compiler.target>
-</properties>
+    <!-- DreamAPI Core -->
+    <dependency>
+        <groupId>com.github.Dreamin-MC.DreamAPI</groupId>
+        <artifactId>dreamapi-core</artifactId>
+        <version>0.6.0</version>
+        <scope>compile</scope>
+    </dependency>
+</dependencies>
 ```
 
 ---
 
-## Gradle Installation (Groovy)
-
-### 1. Add JitPack Repository
-
-Add to your `build.gradle`:
-
-```groovy
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-```
-
-### 2. Add DreamAPI Dependency
-
-```groovy
-dependencies {
-    implementation 'com.github.Dreamin-MC:DreamAPI:0.0.6:all'
-}
-```
-
-### 3. Configure Java Version
-
-```groovy
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-}
-```
-
----
-
-## Gradle Installation (Kotlin DSL)
-
-### 1. Add JitPack Repository
-
-Add to your `build.gradle.kts`:
+## Quick Gradle Installation (Kotlin DSL)
 
 ```kotlin
 repositories {
+    mavenCentral()
     maven("https://jitpack.io")
 }
-```
 
-### 2. Add DreamAPI Dependency
-
-```kotlin
 dependencies {
-    implementation("com.github.Dreamin-MC:DreamAPI:0.0.6:all")
+    compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
+    implementation("com.github.Dreamin-MC.DreamAPI:dreamapi-core:0.6.0")
 }
-```
 
-### 3. Configure Java Version
-
-```kotlin
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 ```
 
+---
+
+## Quick Gradle Installation (Groovy DSL)
+
+```groovy
+repositories {
+    mavenCentral()
+    maven { url = 'https://jitpack.io' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:26.1.2.build.+'
+    implementation 'com.github.Dreamin-MC.DreamAPI:dreamapi-core:0.6.0'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+```
 
 ---
 
 ## Verify Installation
 
-Create a test class to verify the installation:
+Create a test plugin class extending `DreamPlugin`:
 
 ```java
-import fr.dreamin.dreamapi.api.DreamAPI;
+package com.example.myplugin;
 
-public class TestPlugin extends DreamPlugin {
-  @Override
-  public void onDreamEnable() {
-    getLogger().info("DreamAPI is good");
-  }
+import fr.dreamin.dreamapi.plugin.DreamPlugin;
+
+public class MyPlugin extends DreamPlugin {
+    @Override
+    public void onDreamEnable() {
+        getLogger().info("DreamAPI initialized successfully on Java 25!");
+    }
 }
 ```
-
-If it compiles without errors, you're ready to go! 🎉
 
 ---
 
 ## Next Steps
 
-- 📚 Read the [Quick Start Guide](Quick-Start)
-- 🧠 Learn about [Basic Concepts](Basic-Concepts)
-
----
-
-## Troubleshooting
-
-### Compilation Errors
-
-If you get compilation errors:
-1. Verify Java 21 is installed: `java -version`
-2. Ensure your IDE is configured for Java 21
-3. Run `mvn clean install` or `gradle clean build`
-
-### Runtime Errors
-
-If you get runtime errors:
-1. Ensure Paper 1.21.10+ is being used
-2. Check that DreamAPI is in the server plugins folder
-3. Verify `plugin.yml` has correct API version
-
-For more help, see [Troubleshooting](Troubleshooting).
+- 📚 Read the **[Quick Start Guide](Quick-Start)**
+- 🧠 Learn about **[Basic Concepts](Basic-Concepts)**
+- 🏛️ Explore the **[Architecture & Modules](Architecture-and-Modules)**
+- 📦 Inspect all **[21 Library Modules](Architecture-and-Modules#the-21-library-modules)**

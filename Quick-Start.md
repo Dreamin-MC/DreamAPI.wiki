@@ -318,15 +318,15 @@ public class MyPlugin extends DreamPlugin {
 Now that you have the basics, explore these topics:
 
 - 📚 [Basic Concepts](Basic-Concepts) — Understand DreamAPI architecture
-- 🎨 [GUI](GUI) — Advanced GUI creation
-- ⚙️ [Config](Config) — Complex configurations
-- 🔌 [Services](Services) — Dependency injection
-- 💡 [Best Practices](Best-Practices) — Write better code
+- 🏛️ [Architecture & Modules](Architecture-and-Modules) — Deep dive into the 21 library modules
+- 🎨 [GUI Framework](Gui) — Advanced GUI creation with pagination and filtering
+- ⚙️ [Core Engine](Core) — Lifecycle, scheduling, and inversion of control
+- 📦 [Installation & JitPack](Installation-and-JitPack) — Multi-module dependency management
 
 ---
 
 ## Need Help?
 
-- 📖 Check the [FAQ](FAQ)
-- 🔍 See [Troubleshooting](Troubleshooting)
-- 💬 Join our [Discord](https://discord.gg/dreamin)
+- 💬 Join our [Discord](https://discord.dreamin.fr)
+- 🐛 Report issues on [GitHub Issues](https://github.com/Dreamin-MC/DreamAPI/issues)
+
